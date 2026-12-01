@@ -29,8 +29,8 @@
   }
   header .mark {
     display: block;
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    height: 64px;
     margin: 0 auto 1rem;
   }
   header h1 {
@@ -91,13 +91,30 @@
 </head>
 <body>
 <header>
-  <!-- The app icon, The Climb (tool/generate_icon_assets.dart): the
-       visible part (18..90) of its 108-unit adaptive-icon grid. -->
-  <svg class="mark" viewBox="18 18 72 72" aria-hidden="true">
-    <path d="M27 77 H40 V65 H52 V53 H64 V41 H80 V77 Z" fill="#18FFFF" fill-opacity=".16"/>
-    <path d="M27 77 H40 V65 H52 V53 H64 V41 H80" fill="none" stroke="#18FFFF" stroke-width="6.5"
-          stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="72" cy="31" r="5.5" fill="#FFFFFF"/>
+  <!-- The app icon, Gate of Fire (tool/generate_icon_assets.dart): the
+       part of its adaptive-icon grid a phone shows, in rounded corners. -->
+  <svg class="mark" viewBox="0 0 512 512" aria-hidden="true">
+    <defs>
+      <clipPath id="markTile"><rect width="512" height="512" rx="112"/></clipPath>
+      <radialGradient id="markBg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#16434C"/><stop offset="0.6" stop-color="#0D1E26"/><stop offset="1" stop-color="#0B0B12"/></radialGradient>
+      <radialGradient id="markDot" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#D2FFFF"/><stop offset="0.5" stop-color="#18FFFF"/><stop offset="1" stop-color="#0AB4BE"/></radialGradient>
+      <linearGradient id="markFire" gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="312"><stop offset="0" stop-color="#FFE57F"/><stop offset="0.45" stop-color="#FF9100"/><stop offset="1" stop-color="#FF3D00"/></linearGradient>
+    </defs>
+    <g clip-path="url(#markTile)">
+      <rect width="512" height="512" fill="url(#markBg)"/>
+      <polygon points="30,512 482,512 306,312 206,312" fill="#0E3A40"/>
+      <circle cx="256" cy="256" r="64" fill="#FFFFFF" opacity="0.12"/>
+      <circle cx="256" cy="258" r="26" fill="#FFFFFF"/>
+      <path d="M206 312 V246 A50 50 0 0 1 306 246 V312" fill="none" stroke="#FF6D00" stroke-width="38" opacity="0.28"/>
+      <path d="M206 312 V246 A50 50 0 0 1 306 246 V312" fill="none" stroke="url(#markFire)" stroke-width="15"/>
+      <path d="M172 356 V250 A84 84 0 0 1 340 250 V356" fill="none" stroke="#FFD740" stroke-width="13"/>
+      <path d="M126 420 V260 A130 130 0 0 1 386 260 V420" fill="none" stroke="#FF5CC8" stroke-width="17"/>
+      <path d="M66 512 V282 A190 190 0 0 1 446 282 V512" fill="none" stroke="#18FFFF" stroke-width="22" opacity="0.5"/>
+      <circle cx="256" cy="438" r="54" fill="url(#markDot)" stroke="#062226" stroke-width="8"/>
+      <ellipse cx="240" cy="432" rx="12" ry="15" fill="#FFFFFF"/><ellipse cx="272" cy="432" rx="12" ry="15" fill="#FFFFFF"/>
+      <circle cx="241" cy="436" r="6" fill="#0B0B12"/><circle cx="273" cy="436" r="6" fill="#0B0B12"/>
+      <path d="M224 410 L250 418 M288 410 L262 418" stroke="#062226" stroke-width="6" stroke-linecap="round"/>
+    </g>
   </svg>
   <h1>Skill Gauntlet — Privacy Policy</h1>
   <p>Effective November 24, 2026</p>
